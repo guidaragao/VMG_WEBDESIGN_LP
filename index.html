@@ -22,7 +22,8 @@
   --surface:#fff; --surface-border:rgba(11,16,36,.10);
   --text:#2a3551; --text-soft:rgba(42,53,81,.62);
   --heading:var(--navy); --logo-filter:none;
-  --how-tint:#e6fbff;
+  --hero-tint:rgba(34,211,238,.16);
+  --ic-main:#0b1024; --ic-soft:#bdeef7; --ic-soft-stroke:#7fd9ea; --ic-line:#0b1024;
 }
 [data-theme="dark"]{
   --bg:#0b1024; --bg-soft:#0e1430;
@@ -30,7 +31,8 @@
   --surface:rgba(255,255,255,.04); --surface-border:rgba(255,255,255,.10);
   --text:var(--cream); --text-soft:rgba(244,237,224,.6);
   --heading:#fff; --logo-filter:brightness(0) invert(1);
-  --how-tint:#0c1838;
+  --hero-tint:rgba(99,102,241,.22);
+  --ic-main:#22d3ee; --ic-soft:rgba(34,211,238,.22); --ic-soft-stroke:rgba(34,211,238,.5); --ic-line:#22d3ee;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -64,13 +66,15 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 
 @media(min-width:768px){.nav__cta{display:inline-flex}}
 
 /* HERO */
-.hero{padding:70px 0 40px}
+.hero{padding:70px 0 40px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 85% 0%,var(--hero-tint) 0%,transparent 55%);pointer-events:none}
 .hero__eyebrow{display:flex;align-items:center;gap:18px;margin-bottom:30px;font-family:var(--font-display);font-weight:600;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;color:var(--heading)}
 .hero__eyebrow::before{content:"";width:54px;height:2px;background:var(--cyan)}
 .hero h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:800;margin-bottom:34px;max-width:14ch}
 .hero h1 .accent{color:var(--cyan)}
-.hero__sub{font-size:clamp(1.15rem,2vw,1.4rem);color:var(--text);max-width:600px;margin-bottom:14px;line-height:1.5}
-.hero__sub b{color:var(--heading);font-weight:600}
+.hero__lines{margin-bottom:18px}
+.hero__lines p{font-size:clamp(1.15rem,2vw,1.4rem);color:var(--text);line-height:1.45;font-weight:400}
+.hero__lines p:first-child{color:var(--heading);font-weight:500}
 .hero__priceline{font-family:var(--font-display);font-weight:600;font-size:1.05rem;color:var(--text-soft);margin-bottom:34px}
 .hero__priceline b{color:var(--cyan);font-weight:700;font-size:1.2rem}
 .hero__actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
@@ -134,14 +138,18 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 
 .work span{font-size:.92rem;color:rgba(255,255,255,.72)}
 
 /* HOW */
-.how{padding:90px 0;background:linear-gradient(180deg,var(--bg) 0%,var(--how-tint) 100%)}
+.how{padding:90px 0;background:var(--bg-soft);position:relative;overflow:hidden}
+.how::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 80% 30%,var(--hero-tint),transparent 60%);pointer-events:none}
+.how .wrap{position:relative}
 .how h2{font-size:clamp(2.4rem,6vw,4rem);font-weight:800;margin-bottom:56px}
-.steps{max-width:820px}
-.step{display:flex;gap:26px;padding:30px 0;border-bottom:1px solid var(--surface-border)}
-.step:last-child{border-bottom:none}
-.step__circle{flex-shrink:0;width:70px;height:70px;border-radius:50%;background:var(--surface);border:1.5px solid var(--surface-border);display:flex;align-items:center;justify-content:center;font-size:1.6rem}
-.step h3{font-size:1.4rem;margin-bottom:7px}
-.step p{color:var(--text-soft);font-size:1.05rem}
+.steps{max-width:860px}
+.step{display:flex;gap:30px;padding:34px 0;position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;left:39px;top:104px;bottom:-34px;width:0;border-left:2px dashed var(--ic-line);opacity:.5}
+.step__circle{flex-shrink:0;width:80px;height:80px;border-radius:50%;background:var(--surface);border:1.5px solid var(--surface-border);box-shadow:0 14px 30px rgba(11,16,36,.10);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;transition:transform .3s}
+.step:hover .step__circle{transform:translateY(-4px) scale(1.04)}
+.step__circle svg{width:44px;height:44px}
+.step h3{font-size:1.45rem;margin-bottom:7px;padding-top:8px}
+.step p{color:var(--text-soft);font-size:1.05rem;max-width:60ch}
 
 /* BENEFITS (duck list) */
 .benefits{padding:90px 0}
@@ -283,8 +291,12 @@ footer{background:var(--navy);color:#fff;padding:80px 0 44px}
   <div class="wrap">
     <div class="hero__eyebrow reveal">Your fast track to a website</div>
     <h1 class="reveal">Websites <span class="accent">Without</span> The Wait</h1>
-    <p class="hero__sub reveal">Custom built sites that look premium and load fast. <b>No bloated page builders. No recycled templates. No contracts.</b></p>
-    <p class="hero__priceline reveal">From <b>$499</b> · delivered in as little as <b>48h</b> · you own it</p>
+    <div class="hero__lines reveal">
+      <p>Custom built sites that look premium and load fast.</p>
+      <p>No bloated page builders. No recycled templates.</p>
+      <p>No contracts. You own everything.</p>
+    </div>
+    <p class="hero__priceline reveal">From <b>$499</b> · delivered in as little as <b>48h</b></p>
     <div class="hero__actions reveal">
       <a class="hero__btn" href="#book">Book a 25min call <span class="arr">→</span></a>
       <a class="hero__btn2" href="#estimate"><span class="pulse"></span>or get a free estimate</a>
@@ -370,10 +382,52 @@ footer{background:var(--navy);color:#fff;padding:80px 0 44px}
   <div class="wrap">
     <h2 class="reveal">Here's how to get started:</h2>
     <div class="steps">
-      <div class="step reveal"><div class="step__circle">📞</div><div><h3>Book a call or send the form</h3><p>Tell us about your project on a quick 25min call, or just fill out the estimate form.</p></div></div>
-      <div class="step reveal"><div class="step__circle">✦</div><div><h3>We send your estimate</h3><p>Within 24h you get a clear, fixed price and timeline. Plans start at $499.</p></div></div>
-      <div class="step reveal"><div class="step__circle">⚙</div><div><h3>We build it</h3><p>Standard projects ship in about 7 days. Need it faster? Ask about 48h express delivery.</p></div></div>
-      <div class="step reveal"><div class="step__circle">🚀</div><div><h3>You launch and own it</h3><p>Full ownership of the files. Host it anywhere, no monthly fees. We can deploy it for you too.</p></div></div>
+
+      <div class="step reveal">
+        <div class="step__circle">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="9" y="6" width="22" height="30" rx="4" fill="var(--ic-soft)"/>
+            <rect x="17" y="12" width="22" height="30" rx="4" fill="var(--ic-main)"/>
+            <path d="M22 22h12M22 28h12M22 34h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div><h3>Book a call or send the form</h3><p>Tell us about your project on a quick 25min call, or just fill out the estimate form.</p></div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step__circle">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="14" width="34" height="22" rx="4" fill="var(--ic-soft)"/>
+            <path d="M7 18l17 11 17-11" stroke="var(--ic-main)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="36" cy="13" r="7" fill="var(--ic-main)"/>
+            <path d="M33 13l2 2 4-4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div><h3>We send your estimate</h3><p>Within 24h you get a clear, fixed price and timeline. Plans start at $499.</p></div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step__circle">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 32L4 24l8-8" stroke="var(--ic-main)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M36 16l8 8-8 8" stroke="var(--ic-main)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 12l-8 24" stroke="var(--ic-soft-stroke)" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div><h3>We build it</h3><p>Standard projects ship in about 7 days. Need it faster? Ask about 48h express delivery.</p></div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step__circle">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 6c7 4 10 11 10 18 0 4-1 7-3 10H17c-2-3-3-6-3-10 0-7 3-14 10-18z" fill="var(--ic-soft)"/>
+            <circle cx="24" cy="20" r="4" fill="var(--ic-main)"/>
+            <path d="M18 34l-4 6 6-2M30 34l4 6-6-2" stroke="var(--ic-main)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div><h3>You launch and own it</h3><p>Full ownership of the files. Host it anywhere, no monthly fees. We can deploy it for you too.</p></div>
+      </div>
+
     </div>
   </div>
 </section>
